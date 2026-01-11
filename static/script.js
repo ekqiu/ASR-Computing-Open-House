@@ -1,12 +1,12 @@
 const images = [
-    "ASR ARTEMIS LOGO.jpg", 
+    "ASR ARTEMIS LOGO.jpg",
     "ASR ATHENA LOGO.jpg",
-    "ASR GUITAR ENSEMBLE LOGO.jpg",
+    "ASR STAGEWORKS LOGO.jpg",
     "ASR HELIOS LOGO.jpg",
     "ASR OPEN HOUSE LOGO.png",
     "ASR POSEIDON LOGO.jpg",
     "ASR STEM LOGO.jpg",
-    "ASR TAEKWONDO LOGO.jpg"
+    "ASR PHOTOG LOGO.jpg"
 ];
 
 class MemoryGame {
@@ -16,12 +16,12 @@ class MemoryGame {
         this.matchedPairs = 0;
         this.moves = 0;
         this.isLocked = false;
-        
+
         this.boardElement = document.getElementById('game-board');
         this.movesElement = document.getElementById('moves');
         this.modalElement = document.getElementById('win-modal');
         this.finalMovesElement = document.getElementById('final-moves');
-        
+
         document.getElementById('restart-btn').addEventListener('click', () => this.initGame());
         document.getElementById('play-again-btn').addEventListener('click', () => {
             this.modalElement.classList.add('hidden');
@@ -123,15 +123,8 @@ class MemoryGame {
         this.modalElement.classList.remove('hidden');
         this.confettiEffect();
     }
-    
-    confettiEffect() {
-        // Simple manual confetti or just reliance on the modal for now.
-        // If we wanted to add a library we could, but let's stick to pure CSS/JS for simplicity unless requested.
-        console.log("Win!"); 
-    }
 }
 
-// Start the game when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
     new MemoryGame();
 });
