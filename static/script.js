@@ -3,7 +3,7 @@ const images = [
     "ASR ATHENA LOGO.jpg",
     "ASR STAGEWORKS LOGO.jpg",
     "ASR HELIOS LOGO.jpg",
-    "ASR OPEN HOUSE LOGO.png",
+    "ASR OPEN HOUSE LOGO.jpg",
     "ASR POSEIDON LOGO.jpg",
     "ASR STEM LOGO.jpg",
     "ASR PHOTOG LOGO.jpg"
