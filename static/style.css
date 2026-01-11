@@ -1,70 +1,101 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+:root {
+	--primary: teal;
+	--accent: orange;
+	--accent-dark: orangered;
+	--border: 3px solid black;
+}
+
 body {
-    font-family: "Segoe UI";
-    text-align: center;
-	background-color: #FFF1DC;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	text-align: center;
+	background-color: #fff1dc;
+	padding: 20px;
+}
+
+h1 {
+	background-color: var(--primary);
+	color: var(--accent);
+	padding: 20px;
+	border: var(--border);
+	border-radius: 10px;
+	margin-bottom: 30px;
+	font-size: 2.5rem;
 }
 
 table {
-    margin: 50px auto;
-    border: 3px solid black;
+	margin: 50px auto;
+	border: var(--border);
 	border-collapse: collapse;
 }
 
 th {
-	border: 3px solid black;
+	border: var(--border);
 	width: 50px;
 	height: 50px;
-	background-color: teal;
+	background-color: var(--primary);
+	color: var(--accent);
+	font-weight: bold;
 }
 
 .game-cell {
-	border: 3px solid black;
+	border: var(--border);
 	width: 50px;
 	height: 50px;
-	background-color: orange;
-	transition: background-color 1s ease;
+	background-color: var(--accent);
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
-.cell-selected, .game-cell:hover {
-	background-color: orangered;
+.game-cell:hover {
+	background-color: var(--accent-dark);
+}
+
+.cell-selected {
+	background-color: var(--accent-dark);
 }
 
 img {
 	width: 50px;
 	height: 50px;
+	display: block;
+}
+
+input,
+select {
+	background-color: var(--primary);
+	color: var(--accent);
+	border: var(--border);
+	border-radius: 10px;
+	font-size: calc(0.5vw + 2vh);
+	padding: 10px 15px;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+
+input:hover,
+select:hover {
+	background-color: #008080;
 }
 
 input {
-	color: orange;
-	background-color: teal;
-	border-style: round;
-	border-color: black;
-	border-radius: 10px;
-	font-size: calc(0.5vw + 2vh);
 	width: calc(15vw + 10vh);
+	min-width: 150px;
 }
 
 select {
-	background-color: teal;
-	color: orange;
 	height: 5vh;
 	width: 10vh;
 	min-width: 20vh;
 	text-align: center;
-	font-size: calc(0.5vw + 2vh);
-	border-style: round;
-	border-color: black;
-	border-radius: 10px;
-	border-width: 3px
-}
-
-h1 {
-	background-color: teal;
-	color: orange;
-	text-align: center;
-	border-style: round;
-	border-color: black;
-	border-radius: 10px;
 }
 
 #amongus {
@@ -73,7 +104,13 @@ h1 {
 }
 
 #tries {
-	position: absolute;
-	right: 0;
-	top: 0;
+	position: fixed;
+	right: 20px;
+	top: 20px;
+	background-color: var(--primary);
+	color: var(--accent);
+	padding: 15px 20px;
+	border: var(--border);
+	border-radius: 10px;
+	font-weight: bold;
 }
