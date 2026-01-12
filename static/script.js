@@ -170,11 +170,6 @@ class MemoryGame {
             this.finalTimeElement.textContent = this.formatTime(this.seconds);
         }
         this.modalElement.classList.remove('hidden');
-        // this.confettiEffect(); // check if this exists or if I need to add it contextually. It was in previous code but I don't see the definition in the file view. I'll keep it commented out or assume it's missing.
-        // The previous code had `this.confettiEffect();` but I didn't see the method definition in the `view_file` output of 131 lines.
-        // Ah, looking back at Step 8, `confettiEffect` was called but NOT defined in the class! It must have been missing or defined globally?
-        // Wait, looking at Step 8, line 124 calls `this.confettiEffect()`, but the class ends at 126. It seems the method was completely missing in the original file? 
-        // Or maybe I missed it. I will omit it for now to avoid errors, or add a placeholder.
     }
 
     async submitScore() {
@@ -203,11 +198,13 @@ class MemoryGame {
             if (response.ok) {
                 window.location.href = '/leaderboard';
             } else {
-                throw new Error('Failed to submit score');
+                const errorData = await response.json();
+                console.error('Server Error:', errorData);
+                throw new Error(errorData.error || 'Failed to submit score');
             }
         } catch (error) {
             console.error('Error:', error);
-            alert('Failed to submit score. Please try again.');
+            alert(`Failed to submit score: ${error.message}`);
             this.submitBtn.disabled = false;
             this.submitBtn.textContent = 'Submit Score';
         }
