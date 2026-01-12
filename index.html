@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div class="container">
         <header>
@@ -19,10 +21,10 @@
                     <span class="stat-label">Moves</span>
                     <span class="stat-value" id="moves">0</span>
                 </div>
-                <!-- <div class="stat-item">
+                <div class="stat-item">
                     <span class="stat-label">Time</span>
                     <span class="stat-value" id="timer">00:00</span>
-                </div> -->
+                </div>
                 <button id="restart-btn" class="btn-primary">Restart Game</button>
             </div>
         </header>
@@ -35,11 +37,20 @@
     <div id="win-modal" class="modal hidden">
         <div class="modal-content">
             <h2>🎉 Fantastic!</h2>
-            <p>You completed the game in <span id="final-moves">0</span> moves.</p>
-            <button id="play-again-btn" class="btn-primary">Play Again</button>
+            <p>You completed the game in <span id="final-moves">0</span> moves and <span id="final-time">00:00</span>!
+            </p>
+
+            <div class="submission-form">
+                <input type="text" id="player-name" placeholder="Enter your name" maxlength="20" required>
+                <button id="submit-score-btn" class="btn-primary">Submit Score</button>
+            </div>
+
+            <button id="play-again-btn" class="btn-secondary">Play Again</button>
+            <a href="/leaderboard" class="btn-link">View Leaderboard</a>
         </div>
     </div>
 
     <script src="static/script.js"></script>
 </body>
+
 </html>

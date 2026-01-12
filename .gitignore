@@ -30,3 +30,6 @@ ENV/
 
 .vercel
 *.pem
+
+# Node
+node_modules/
